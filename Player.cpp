@@ -13,48 +13,31 @@ Player::~Player()
 
 bool Player::Initialize()
 {
-
-    printfDx("Player Initialize Called\n");
-
-    char fullPath[MAX_PATH];
-
-    GetFullPathNameA(
-        "Asset/Playerkarimodel.fbx",
-        MAX_PATH,
-        fullPath,
-        nullptr
-    );
-
-    printfDx("FullPath: %s\n", fullPath);
-    printfDx("TEST: C FBX PATH\n");
-
     FILE* fp = nullptr;
+    fopen_s(&fp, "C:\\FBXTest\\debug.txt", "w");
 
-    errno_t err = fopen_s(
-        &fp,
-        "C:\\FBXTest\\Playerkarimodel.fbx",
-        "rb"
-    );
+    if (fp == nullptr)
+        return false;
 
-    if (err == 0 && fp != nullptr)
+    fprintf(fp, "1: Initialize開始\n");
+
+    int fileHandle = FileRead_open("C:\\FBXTest\\Enemy.fbx");
+
+    fprintf(fp, "File Handle = %d\n", fileHandle);
+
+    if (fileHandle != -1)
     {
-        printfDx("FILE FOUND\n");
-        fclose(fp);
-    }
-    else
-    {
-        printfDx("FILE NOT FOUND\n");
+        FileRead_close(fileHandle);
     }
 
-    playermodel_ = MV1LoadModel("C:\\FBXTest\\Playerkarimodel.fbx");
+    playermodel_ = MV1LoadModel("C:\\FBXTest\\Enemy.fbx");
 
-    printfDx("PlayerModel: %d\n", playermodel_);
+    fprintf(fp, "Model Handle = %d\n", playermodel_);
+
+    fclose(fp);
 
     if (playermodel_ == -1)
-    {
         return false;
-    }
-    printfDx("FBX LOAD SUCCESS\n");
 
     return true;
 }

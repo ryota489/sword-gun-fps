@@ -4,18 +4,37 @@ bool SceneManager::Initialize()
 {
     SetOutApplicationLogValidFlag(TRUE);
 
+    FILE* fp = nullptr;
+
+    fopen_s(&fp, "C:\\FBXTest\\debug.txt", "w");
+
+    if (fp != nullptr)
+    {
+        fprintf(fp, "Player Initialize Called\n");
+        fclose(fp);
+    }
+
+    ChangeWindowMode(TRUE);
+
     if (DxLib_Init() == -1)
     {
         return false;
     }
 
+    printfDx("SCENE MANAGER INITIALIZE\n");
+
     SetUseZBuffer3D(TRUE);
     SetWriteZBuffer3D(TRUE);
 
+    printfDx("BEFORE PLAYER INITIALIZE\n");
+
     if (!player_.Initialize())
     {
+        printfDx("PLAYER INITIALIZE FAILED\n");
         return false;
     }
+
+    printfDx("PLAYER INITIALIZE SUCCESS\n");
 
     return true;
 }
